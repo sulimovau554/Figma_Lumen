@@ -5,6 +5,7 @@
     --backround-color3: #FF7931;
     --backround-color4: #FFFFFF;
     --backround-color5: #e66a28;
+    --backround-color6: rgb(237, 237, 237);
 }
 
 *,
@@ -15,14 +16,6 @@
     box-sizing: border-box;
 }
 
-.container {
-    position: relative;
-    max-width: 1240px;
-    margin: 0 auto;
-    background-color: var(--backround-color1);
-    
-}
-
 body {
     min-height: 100vh;
     display: flex;
@@ -31,14 +24,28 @@ body {
     background-color: var(--backround-color1);
 }
 
-main {
-    flex-grow: 1;
+.container {
+    position: relative;
+    max-width: 1240px;
+    margin: 0 auto;
+    background-color: var(--backround-color1);
 }
 
+main {
+    flex-grow: 1;
+    margin-top: 176px;
+}
 
-header {
-    box-shadow: 0 2 20 0 #451D00;
+/* ШАПКА */
 
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    background-color: var(--backround-color1);
+    box-shadow: 0 2px 20px 0 #451D00;
 }
 
 .header__container {
@@ -46,10 +53,10 @@ header {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    min-height: 117px;
+    min-height: 140px;
 }
 
-.header__mainmenu ul{
+.header__mainmenu ul {
     display: flex;
     align-items: center;
     gap: 44px;
@@ -59,12 +66,16 @@ header {
 .header__title {
     font-family: var(--main-font-family);
     color: var(--backround-color3);
+    font-size: 64px;
+    font-weight: 700;                
+    text-decoration: none; 
 }
 
 .mainmenu__link {
     color: var(--backround-color2);
     text-decoration: none;
-    
+    font-size: 30px;
+    font-weight: 400;
 }
 
 .mainmenu__link:hover {
@@ -77,6 +88,69 @@ header {
 
 .mainmenu__link:active {
     color: var(--backround-color3);
+}
+
+/* БАННЕР */
+
+.banner_inner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+    width: 100%;
+}
+
+.banner_text {
+    width: 601px;
+    flex: 0 0 601px;
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.banner_title {
+    color: var(--backround-color2);
+    font-family: var(--main-font-family);
+    font-size: 160px;
+    font-weight: 500;
+    line-height: 1.05;
+    margin-top: 160px;
+}
+
+.banner_btn {
+    width: 601px;
+    height: 76px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--backround-color3);
+    color: var(--backround-color4);
+    font-size: 30px;
+    font-weight: 600;   
+}
+
+.banner_btn:hover {
+    background-color: var(--backround-color5);
+}
+
+.banner_btn:active {
+    transform: scale(0.98);
+}
+
+.banner_img {
+    flex: 0 0 600px;
+    width: 600px;
+    height: 600px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* КАТАЛОГ */
+
+.catalog_title {
+    margin-bottom: 68px;
 }
 
 .catalog_container {
@@ -92,10 +166,12 @@ header {
     width: 290px;
     background-color: var(--backround-color4);
     padding: 24px 20px;
+    position: relative;
 }
 
 .card_img {
     width: 100%;
+    object-fit: cover;
     margin-bottom: 20px;
 }
 
@@ -104,41 +180,67 @@ header {
     margin-bottom: 12px; /* отступ от названия до цены */
 }
 
+.card_price {
+    margin-bottom: 12px; /* отступ от цены до кнопки */
+}
+
 .card_btn {
     width: 100%;
     height: 38px;
     padding: 0;
     border: none;
-    border-radius: 2px;
-    background-color: #FF7931;
-    color: #FFFFFF;
+    border-radius: 4px;
+    background-color: var(--backround-color3);
+    color: var(--backround-color4);
+    font-family: var(--main-font-family);
     font-size: 14px;
     font-weight: 600;
     text-transform: uppercase;
     cursor: pointer;
 }
 
-.card_price {
-    margin-bottom: 12px; /* отступ от цены до кнопки */
-}
-
-/* Наведение */
 .card_btn:hover {
-    background-color: #e66a28;
+    background-color: var(--backround-color5);
 }
 
-
-/* Нажатие */
 .card_btn:active {
     transform: scale(0.98);
 }
+
+/* ПЛЮСИК У КАРТОЧЕК */
+
+.card_btn-add {
+    position: absolute;
+    right: 40px;
+    top: 44px;
+    width: 40px;
+    height: 40px;
+    background-color: var(--backround-color4);
+    border-radius: 8px;
+    border: none;
+    color: var(--backround-color2);
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.card_btn-add:hover {
+    background-color: var(--backround-color3);
+    color: var(--backround-color4);
+}
+
+.card_btn-add:active {
+    transform: scale(0.95);
+}
+
+/* КНОПКИ ПЕРЕКЛЮЧЕНИЯ КАТАЛОГА */
 
 .catalog_button {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-top: 52px;
     gap: 76px;
+    margin-top: 52px;
+    margin-bottom: 140px;
 }
 
 .catalog_btn {
@@ -151,21 +253,22 @@ header {
     display: flex;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
 }
 
 .catalog_btn:hover {
-  background-color: var(--backround-color5);    
+    background-color: var(--backround-color5);
 }
 
 .catalog_btn:active {
-  transform: scale(0.98);
+    transform: scale(0.98);
 }
 
-/*Обратная связь*/
+/* ОБРАТНАЯ СВЯЗЬ */
 
 .feedback .container {
     display: flex;
-    gap: 32px; /* зазор между intro и main — сверь с макетом */
+    gap: 32px;
 }
 
 .feedback_intro {
@@ -177,24 +280,148 @@ header {
 }
 
 .feedback_title {
-    font-size: 48px;
-    margin-bottom: 32px; 
+    font-size: 90px;
+    font-weight: 500;
+    margin-bottom: 32px;
 }
 
 .feedback_form {
     display: flex;
     flex-direction: column;
     height: 100%;
-    justify-content: space-between; /* поля растянутся по высоте блока, как на рис. 21 */
+    justify-content: space-between;
+    
+}
+
+.form_item {
+    position: relative;
 }
 
 .form_elem {
-   width: 100%;
+    width: 100%;
     height: 56px;
-    padding: 0 16px;
+    padding: 27.5px 20px;
     border: 2px solid var(--backround-color3);
-    border-radius: 2px;
+    border-radius: 4px;
     background-color: var(--backround-color4);
     font-family: var(--main-font-family);
-    font-size: 16px;
+
 }
+
+
+.form_elem:hover {
+    background-color: var(--backround-color6);
+}
+
+.form_item svg {
+    position:absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-60%);
+}
+
+.form_textarea {
+    width: 100%;
+    height: 220px;
+}
+
+.form_submit {
+    color: var(--backround-color4);
+    font-family: var(--main-font-family);
+    background-color: var(--backround-color3);
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 30px;
+    padding: 0;
+    
+}
+
+.form_submit:hover {
+    background-color: var(--backround-color5);
+}
+
+.form_submit:active {
+    transform: scale(0.98);
+}
+
+.form_input::placeholder,
+.form_textarea::placeholder {
+    font-family: var(--main-font-family);
+}
+
+.footer {
+    background-color: var(--backround-color1); 
+    padding-top: 60px;
+    color: var(--backround-color2); 
+}
+
+.footer__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 60px;
+}
+
+.footer__left {
+    flex: 1;
+    min-width: 830px;
+}
+
+.footer__right {
+    flex: 1;
+    min-width: 240px;
+    text-align: left;
+
+}
+
+.footer__title {
+    font-family: var(--main-font-family);
+    font-size: 64px;
+    color: var(--backround-color3); 
+    margin: 0 0 16px;
+    font-weight: 700;
+}
+
+.footer__desc {
+    font-size: 30px;
+    max-width: 493px;
+    text-align: left;
+}
+
+.footer__link {
+    font-size: 30px;
+    color: var(--backround-color2);
+    text-decoration: none;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 40px;
+}
+
+.footer__link:hover {
+    color: var(--backround-color3);
+}
+
+.footer__info {
+    margin-top: 24px;
+    font-size: 30px;
+    line-height: 1.5;
+    color: var(--backround-color2);
+    text-align: left;
+}
+
+.footer__bottom {
+    height: 40px;
+    background-color: var(--backround-color3);
+    display: flex;
+    align-items: center;
+    padding-left: 220px; 
+    color: var(--backround-color4);
+    font-size: 24px;
+    font-weight: 500;
+}
+
+
